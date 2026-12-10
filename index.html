@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseWise - Expense Tracker</title>
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  <!-- This connects Font AwesomeFont Awesome provides ready-made icons -->
+
+    <!-- CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Chart.js This connects Chart.js, a JavaScript library used to create charts. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            ExpenseWise
+        </h2>
+
+        <ul class="menu">
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li>
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                Transactions
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                Analytics
+            </li>
+
+            <li>
+                <i class="fa-solid fa-bullseye"></i>
+                Budgets
+            </li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <p>Personal Finance Manager</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your financial overview.</p>
+            </div>
+
+            <div class="profile">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>My Account</span>
+            </div>
+
+        </header>
+
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+
+            <div class="card balance-card">
+                <div class="card-heading">
+                    <p>Total Balance</p>
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h2 id="totalBalance">₹0.00</h2>
+                <small>Available balance</small>
+            </div>
+
+
+            <div class="card income-card">
+                <div class="card-heading">
+                    <p>Total Income</p>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+                <h2 id="totalIncome">₹0.00</h2>
+                <small>Money received</small>
+            </div>
+
+
+            <div class="card expense-card">
+                <div class="card-heading">
+                    <p>Total Expenses</p>
+                    <i class="fa-solid fa-arrow-up"></i>
+                </div>
+                <h2 id="totalExpense">₹0.00</h2>
+                <small>Money spent</small>
+            </div>
+
+
+            <div class="card savings-card">
+                <div class="card-heading">
+                    <p>Net Savings</p>
+                    <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+                <h2 id="totalSavings">₹0.00</h2>
+                <small>Income minus expenses</small>
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-grid">
+
+            <div class="panel chart-panel">
+                <h3>Income vs Expenses</h3>
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+
+
+            <div class="panel">
+                <h3>Expense Categories</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+        </section>
+        <div class="monthly-report">
+
+    <h2>Monthly Financial Report</h2>
+
+    <label>Select Month:</label>
+
+    <input type="month" id="reportMonth">
+
+    <button id="downloadReport">
+        Download PDF
+    </button>
+
+</div>
+
+
+<!-- Recent Transactions -->
+<section class="panel transactions-panel">
+
+    <div class="section-heading">
+        <h3>Recent Transactions</h3>
+    </div>
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Search transactions..."
+    >
+
+<div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">
+        All
+    </button>
+
+    <button class="filter-btn" data-filter="income">
+        Income
+    </button>
+
+    <button class="filter-btn" data-filter="expense">
+        Expenses
+    </button>
+</div>
+
+    <div id="transactionList"></div>
+    <button id="moreButton"
+        onclick="toggleTransactions()"
+        style="display:none;">
+    See More
+</button>
+
+    <div class="transaction-form">
+        <h3>Add New Transaction</h3>
+
+        <form id="transactionForm">
+
+            <label>Transaction Title</label>
+            <input type="text" id="title"
+                   placeholder="Enter title" required>
+
+            <label>Amount</label>
+            <input type="number" id="amount"
+                   placeholder="Enter amount" min="1" required>
+            <label>Category</label>
+
+<select id="category" required>
+    <option value="">Select Category</option>
+    <option value="Food">Food</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Transport">Transport</option>
+    <option value="Bills">Bills</option>
+    <option value="Entertainment">Entertainment</option>
+    <option value="Health">Health</option>
+    <option value="Education">Education</option>
+    <option value="Other">Other</option>
+</select>
+<label>Transaction Date</label>
+
+<input
+    type="date"
+    id="transactionDate"
+    required
+>
+            <label>Type</label>
+            <select id="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <button type="submit" id="submitBtn">
+                Add Transaction
+            </button>
+
+        </form>
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
